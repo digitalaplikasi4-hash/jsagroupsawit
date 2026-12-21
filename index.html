@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202326"><meta name="description" content="JSA GROUP - Management Keuangan RAM Kelapa Sawit">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JSA GROUP | Management Keuangan</title>
+<style>
+:root{--green:#123c2b;--green2:#1d6548;--lime:#d9efdf;--bg:#f4f7f5;--ink:#17251e;--muted:#718078;--line:#e3eae5;--white:#fff;--red:#b83c3c;--gold:#e9bd5c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{background:linear-gradient(120deg,#103624,#1e6748);color:#fff;padding:18px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px}.brand h1{font-size:18px;margin:0;letter-spacing:.7px}.brand small{color:#c7dfd0}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 50px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.muted{color:var(--muted)}.pill{border-radius:30px;padding:5px 10px;font-size:12px;background:#e9f4ed;color:#226044;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 3px 14px #183d2810}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:22px;margin-top:7px;letter-spacing:-.5px}.section{margin-top:22px}.section h2{font-size:17px;margin:0 0 12px}.branch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.branch{padding:15px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;color:var(--ink)}.branch:hover{border-color:#5d9a78}.branch b{display:block;margin:8px 0 3px}.branch .sub{font-size:12px;color:var(--muted)}.branch .symbol{width:36px;height:36px;border-radius:10px;background:#eaf4ed;display:grid;place-items:center;color:#246343}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:#33463b}.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5df;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink)}.field.full{grid-column:1/-1}
+.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--green);color:#fff;font-weight:700}.btn.secondary{background:#eaf2ec;color:#1d5639}.btn.danger{background:#fff0f0;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.4px}td.num{text-align:right;font-variant-numeric:tabular-nums}.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#fff5df;color:#87601a}.status.synced{background:#e7f5eb;color:#246343}
+.login{max-width:430px;margin:7vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 15px 50px #123c2b14}.login h2{margin:0 0 4px}.login .field{margin-top:13px}.login .btn{width:100%;margin-top:17px;padding:12px}.hint{background:#f0f6f1;padding:12px;border-radius:10px;font-size:12px;color:#4d6656;margin-top:14px}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:28px}.offline{font-size:12px;padding:5px 9px;border-radius:20px;background:#fff5df;color:#89651b}.online{background:#e7f5eb;color:#246343}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.branch-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){header{padding:14px}.wrap{padding:16px 12px 40px}.grid{gap:8px}.metric{padding:12px}.metric strong{font-size:18px}.branch-grid{gap:8px}.branch{padding:12px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.topline{align-items:flex-start;flex-direction:column}}
+
+/* JSA GROUP modern interface refresh */
+:root{
+ --green:#0b3025;--green2:#176447;--lime:#d8f3df;--bg:#f3f7f4;
+ --ink:#14251d;--muted:#718078;--line:#e4ece6;--white:#fff;
+ --red:#b83c3c;--gold:#e9bd5c;--shadow:0 12px 34px rgba(16,54,36,.075);
+}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at 12% 0%,#e3f1e8 0,transparent 34%),linear-gradient(180deg,#f7faf8 0%,#eff5f1 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(115deg,#092b20 0%,#11583d 58%,#20734f 100%);padding:15px max(20px,calc((100vw - 1180px)/2));box-shadow:0 8px 24px #0b302522;border-bottom:1px solid #ffffff20}
+.brand{gap:13px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#fff,#dcefe2);box-shadow:0 5px 15px #001d122e;font-size:17px;letter-spacing:-.06em}.brand h1{font-size:19px;font-weight:850;letter-spacing:.09em}.brand small{font-size:11px;letter-spacing:.035em;color:#d3e9da}
+.wrap{max-width:1180px;padding:28px 20px 54px}
+.topline{align-items:center;margin-bottom:20px}.topline h2{font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.045em}
+#pageTitle{color:#102d20}.muted{color:#7a8980}
+.pill{background:#e5f4e9;color:#17613e;border:1px solid #d1e9d8;border-radius:999px;padding:6px 11px;font-size:11px;letter-spacing:.025em}
+.grid{gap:14px}
+.card,.panel,.login{background:rgba(255,255,255,.94);border:1px solid #e2ebe4;border-radius:19px;box-shadow:var(--shadow)}
+.card{padding:18px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.metric{position:relative;overflow:hidden;min-height:104px}
+.metric:after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;right:-28px;top:-30px;background:#eaf5ed;opacity:.9}
+.metric small{position:relative;z-index:1;color:#77867d;font-size:11px;font-weight:750;letter-spacing:.045em;text-transform:uppercase}
+.metric strong{position:relative;z-index:1;font-size:clamp(18px,2vw,24px);font-weight:850;letter-spacing:-.045em;color:#123b29;margin-top:9px;overflow-wrap:anywhere}
+.section{margin-top:27px}.section h2{font-size:17px;font-weight:800;letter-spacing:-.025em}
+.branch-grid{gap:13px}
+.branch{position:relative;min-height:126px;padding:17px;border:1px solid #e1ebe3;border-radius:17px;background:linear-gradient(145deg,#fff,#f8fbf9);box-shadow:0 5px 18px #143b2510;transition:all .18s ease;color:var(--ink)}
+.branch:hover{transform:translateY(-3px);border-color:#83b99a;box-shadow:0 12px 26px #143b2518}
+.branch b{font-size:14px;font-weight:800;margin:10px 0 5px}
+.branch .sub{font-size:11px;line-height:1.5;color:#7a8980}
+.branch .symbol{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#e4f5e9,#cce9d5);color:#155a39;font-size:17px}
+.panel{padding:21px}
+.tabs{gap:8px;margin:16px 0}
+.tab{border:1px solid #e0e9e2;background:#fff;border-radius:11px;padding:10px 15px;font-size:12px;font-weight:750;color:#52665a;transition:all .15s ease}
+.tab:hover{border-color:#9ac8a8;background:#f5faf6}
+.tab.active{background:linear-gradient(120deg,#0e3a29,#1c704b);border-color:#15583b;color:#fff;box-shadow:0 5px 13px #0d563322}
+.formgrid{gap:15px}
+.field label{font-size:10px;font-weight:800;letter-spacing:.065em;color:#718178;margin-bottom:7px}
+.field input,.field select,.field textarea{border:1px solid #dce7df;border-radius:11px;padding:12px 13px;background:#fbfdfb;color:#173324;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#4e9a6c;background:#fff;box-shadow:0 0 0 3px #dff1e5}
+.field input::placeholder,.field textarea::placeholder{color:#a5b0a9}
+.btn{border-radius:11px;padding:11px 16px;background:linear-gradient(120deg,#0e3c2a,#1d704b);box-shadow:0 5px 13px #0d56331a;font-size:12px;letter-spacing:.01em;transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 8px 18px #0d563329}
+.btn.secondary{background:#eaf4ed;color:#18583a;box-shadow:none;border:1px solid #d8e9dc}
+.btn.danger{background:#fff0f0;color:var(--red);box-shadow:none}
+.actions{gap:9px}
+.tablewrap{border:1px solid #e7eee8;border-radius:13px}
+table{min-width:680px;background:#fff}
+th{background:#f5f9f6;color:#718178;font-size:10px;letter-spacing:.075em;padding:12px}
+td{padding:12px 10px;color:#34483b;font-size:12px}
+tbody tr:hover{background:#f8fbf8}
+.status{font-weight:750}
+.login{max-width:440px;margin:7vh auto;padding:30px}
+.login h2{font-size:25px;font-weight:850;letter-spacing:-.045em;color:#123b29}
+.login>.muted{font-size:13px}
+.login .field{margin-top:17px}
+.login .btn{margin-top:20px;padding:13px}
+.hint{background:linear-gradient(135deg,#eef7f0,#f7fbf8);border:1px solid #e0eee3;border-radius:12px;color:#536b5b;line-height:1.7}
+#ownerBackBtn{font-size:11px}
+footer{padding:18px 0;color:#91a097}
+@media(max-width:800px){
+ .wrap{padding:20px 15px 45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .branch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:14px}.panel{padding:16px}
+}
+@media(max-width:520px){
+ header{padding:12px 14px}.logo{width:40px;height:40px;border-radius:13px}
+ .brand h1{font-size:16px}.brand small{font-size:10px}
+ .wrap{padding:17px 12px 38px}.topline{gap:10px}
+ .grid{gap:8px}.metric{min-height:92px;padding:12px;border-radius:15px}
+ .metric strong{font-size:17px}.metric small{font-size:9px}
+ .branch-grid{gap:8px}.branch{padding:13px;min-height:119px;border-radius:15px}
+ .branch b{font-size:12px}.branch .sub{font-size:10px}
+ .panel{padding:14px;border-radius:16px}.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}
+ .tab{white-space:nowrap;padding:9px 12px}
+ .formgrid{grid-template-columns:1fr;gap:12px}.field.full{grid-column:auto}
+ .login{margin:5vh 12px;padding:23px;border-radius:18px}
+ .actions .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* JSA GROUP — tema premium hijau, merah, dan kuning */
+:root{
+ --green:#075b3b;
+ --green2:#0b7a4b;
+ --lime:#d9f4df;
+ --bg:#f2f7f1;
+ --ink:#14281d;
+ --muted:#718078;
+ --line:#dce9df;
+ --white:#fff;
+ --red:#c62828;
+ --gold:#f2bd32;
+ --shadow:0 12px 30px rgba(5,65,39,.12);
+}
+body{
+ background:
+  radial-gradient(ellipse at 5% 0%,rgba(242,189,50,.16),transparent 27%),
+  radial-gradient(ellipse at 100% 10%,rgba(198,40,40,.08),transparent 24%),
+  linear-gradient(180deg,#f5faf5 0%,#eaf3ec 100%);
+ color:var(--ink);
+}
+header{
+ background:linear-gradient(115deg,#06452f 0%,#087347 58%,#0b8a50 100%);
+ border-bottom:4px solid var(--gold);
+ box-shadow:0 8px 26px rgba(4,54,34,.24);
+}
+.logo{
+ color:#075b3b;
+ background:linear-gradient(145deg,#fff 0%,#e4f4e8 100%);
+ border:2px solid var(--gold);
+ box-shadow:0 5px 16px rgba(0,0,0,.18);
+}
+.brand h1{color:#fff;text-shadow:0 2px 8px #002b1b55}
+.brand small{color:#d8f4df}
+.card,.panel,.login{
+ border:1px solid #d7e8db;
+ box-shadow:var(--shadow);
+}
+.card{background:linear-gradient(145deg,#fff 0%,#f8fcf8 100%)}
+.metric:after{background:linear-gradient(135deg,#e2f4e6,#fff0bd)}
+.metric strong{color:#075b3b}
+.branch{
+ border:1px solid #d7e8db;
+ background:linear-gradient(145deg,#fff 0%,#f2faf4 100%);
+}
+.branch:hover{border-color:var(--gold);box-shadow:0 13px 28px rgba(7,91,59,.16)}
+.branch .symbol{
+ background:linear-gradient(145deg,#dff4e4,#bfe8cb);
+ color:#075b3b;
+ border:1px solid #c7e8d0;
+}
+.tab{border-color:#d8e8dc;background:#fff;color:#28513a}
+.tab.active{
+ background:linear-gradient(120deg,#075b3b,#0b8a50);
+ border-color:#075b3b;
+ box-shadow:0 5px 14px rgba(7,91,59,.2);
+}
+.btn{
+ background:linear-gradient(120deg,#075b3b,#0b8a50);
+ box-shadow:0 5px 13px rgba(7,91,59,.2);
+}
+.btn.secondary{
+ background:linear-gradient(120deg,#fff4c9,#ffe28a);
+ color:#654b00;
+ border:1px solid #f0cf62;
+}
+.btn.danger{
+ background:linear-gradient(120deg,#fff0ef,#ffd9d5);
+ color:#a51f1f;
+ border:1px solid #f1b8b2;
+}
+.pill{background:#fff2bf;color:#715000;border:1px solid #f0d36b}
+.status{background:#fff2bf;color:#765300}
+.status.synced{background:#e1f5e5;color:#17643a}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#0b8a50;
+ box-shadow:0 0 0 3px #d8f2df;
+}
+th{background:#eaf5ec;color:#38634a}
+tbody tr:hover{background:#f5fbf5}
+#pageTitle,.login h2{color:#075b3b}
+.hint{
+ background:linear-gradient(135deg,#e7f6e9,#fff6d8);
+ border:1px solid #e7d58b;
+ color:#47634d;
+}
+.offline{background:#fff1c2;color:#765300}
+.online{background:#ddf4e3;color:#17643a}
+#trafficBuy{color:#087747}
+#trafficSell{color:#bd2929}
+footer{color:#718b79}
+@media(max-width:520px){
+ .card,.panel{box-shadow:0 7px 20px rgba(5,65,39,.09)}
+}
+
+
+/* JSA GROUP — contemporary startup interface */
+:root{
+ --green:#087443;--green2:#0b9658;--lime:#e4f6e9;
+ --bg:#f5f8f6;--ink:#14251c;--muted:#78877e;--line:#e4ebe6;
+ --white:#fff;--red:#d83b3b;--gold:#f4c542;
+ --shadow:0 10px 30px rgba(16,52,34,.07);
+}
+*{box-sizing:border-box}
+body{
+ background:#f5f8f6;
+ color:var(--ink);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ letter-spacing:-.018em;
+}
+header{
+ min-height:76px;
+ padding:13px max(20px,calc((100vw - 1180px)/2));
+ background:linear-gradient(112deg,#064b31 0%,#087443 62%,#0a8a50 100%);
+ border-bottom:3px solid var(--gold);
+ box-shadow:0 5px 22px rgba(4,58,35,.15);
+}
+.brand{gap:14px}
+.logo{
+ width:48px;height:48px;border-radius:16px;
+ background:#fff;color:#087443;border:0;
+ box-shadow:0 5px 16px rgba(0,0,0,.12);
+ font-weight:900;
+}
+.brand h1{font-size:18px;letter-spacing:.11em;font-weight:850}
+.brand small{font-size:11px;color:#d7f3df;letter-spacing:.02em}
+.wrap{padding-top:30px}
+.topline h2,#pageTitle{letter-spacing:-.045em;font-weight:850}
+#pageTitle{font-size:clamp(23px,3vw,30px)}
+.card,.panel,.login{
+ background:#fff;border:1px solid #e8eee9;border-radius:20px;
+ box-shadow:var(--shadow);
+}
+.card{padding:19px}
+.metric{
+ min-height:112px;
+ background:linear-gradient(150deg,#fff 0%,#fbfdfb 100%);
+}
+.metric:after{width:90px;height:90px;right:-34px;top:-38px;background:#e7f5eb}
+.metric small{font-size:10px;letter-spacing:.08em;font-weight:800;color:#829087}
+.metric strong{font-size:clamp(19px,2vw,25px);font-weight:850;color:#086b40}
+.branch-grid{gap:14px}
+.branch{
+ min-height:136px;border:1px solid #e7eee8;border-radius:19px;
+ padding:18px;background:#fff;
+ box-shadow:0 5px 18px rgba(19,65,40,.045);
+}
+.branch:hover{transform:translateY(-3px);border-color:#9acdaf;box-shadow:0 14px 28px rgba(19,65,40,.10)}
+.branch b{font-size:14px;font-weight:850}
+.branch .symbol{width:40px;height:40px;border-radius:14px;background:#e6f5e9;color:#087443}
+.tabs{gap:8px;margin:18px 0}
+.tab{
+ border:1px solid #e5ece7;border-radius:12px;padding:11px 15px;
+ background:#fff;color:#607166;font-size:12px;font-weight:750;
+}
+.tab.active{background:#087443;color:#fff;border-color:#087443;box-shadow:0 5px 12px #08744325}
+.panel{padding:22px}
+.formgrid{gap:15px}
+.field label{font-size:10px;letter-spacing:.075em;font-weight:850;color:#7c8b81}
+.field input,.field select,.field textarea{
+ border:1px solid #e1eae3;border-radius:12px;padding:12px 14px;
+ background:#fbfdfb;min-height:44px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:#0b9658;box-shadow:0 0 0 4px #e2f5e8;background:#fff;
+}
+.btn{
+ border:0;border-radius:12px;padding:11px 17px;
+ background:linear-gradient(135deg,#087443,#0b9658);
+ color:#fff;font-weight:800;font-size:12px;
+ box-shadow:0 5px 13px rgba(8,116,67,.16);
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.btn.secondary{
+ background:#fff5cf;color:#735500;border:1px solid #f0d879;box-shadow:none;
+}
+.btn.danger{
+ background:#fff0ef;color:#b92c2c;border:1px solid #f3c9c5;box-shadow:none;
+}
+.pill{background:#fff3c9;color:#745600;border:1px solid #f1dc8c;font-weight:800}
+.status{background:#fff3c9;color:#745600;font-weight:800}
+.status.synced{background:#e5f6e9;color:#087443}
+.tablewrap{border:1px solid #e8eee9;border-radius:14px;overflow:auto}
+table{min-width:680px}
+th{background:#f3f8f4;color:#74847a;font-size:10px;letter-spacing:.08em}
+td{font-size:12px}
+tbody tr:hover{background:#f7fbf8}
+.login{max-width:450px;padding:30px}
+.login h2{font-size:27px;letter-spacing:-.05em;color:#075b3b}
+.login .btn{border-radius:13px}
+.hint{border:1px solid #f0df9e;background:#fff9e8;border-radius:14px}
+#trafficSection{background:linear-gradient(145deg,#fff,#fbfdfb)}
+#trafficBuy{color:#087443}
+#trafficSell{color:#d83b3b}
+footer{color:#91a097}
+@media(max-width:800px){
+ .wrap{padding:20px 15px 45px}
+ .panel{padding:17px}
+}
+@media(max-width:520px){
+ header{padding:12px 14px}
+ .wrap{padding:18px 12px 38px}
+ .panel{padding:15px;border-radius:17px}
+ .card{padding:14px;border-radius:16px}
+ .branch{padding:14px;min-height:120px}
+ .login{padding:23px}
+ .tab{padding:10px 13px}
+}
+
+
+/* Premium JSA GROUP palette: black, graphite, yellow and silver */
+:root{
+ --green:#202326;--green2:#34393e;--lime:#f6e7a7;--bg:#e9ecef;
+ --ink:#17191c;--muted:#737a82;--line:#cfd4d9;--white:#fff;
+ --red:#b83232;--gold:#f2c230;--shadow:0 12px 34px rgba(20,24,28,.12);
+}
+body{background:linear-gradient(145deg,#eef0f2 0%,#dfe3e7 100%);color:#17191c}
+header{background:linear-gradient(115deg,#111315 0%,#292d32 58%,#41474e 100%);border-bottom:3px solid #f2c230;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.brand small{color:#c4c9ce}.logo{background:linear-gradient(145deg,#f7d75e,#dcae18);color:#17191c;box-shadow:inset 0 1px 0 #fff8}
+.card,.panel,.login{background:linear-gradient(145deg,#fff,#f3f5f6);border:1px solid #cbd0d5;box-shadow:0 7px 22px rgba(22,26,30,.08)}
+.metric strong{color:#17191c}.metric small,.field label{color:#747b83}
+.branch{background:linear-gradient(145deg,#fff,#eceff1);border:1px solid #c9ced3;color:#202326;box-shadow:0 5px 15px rgba(0,0,0,.05)}
+.branch:hover{border-color:#d6aa19;box-shadow:0 8px 20px rgba(180,140,0,.13)}
+.branch .symbol{background:#f8e8a9;color:#242629}
+.tab{background:#e2e5e8;border-color:#c6cbd0;color:#34393e}.tab.active{background:#202326;border-color:#f2c230;color:#f7d75e}
+.btn{background:linear-gradient(135deg,#202326,#41474e);color:#f7d75e;border:1px solid #555b62;box-shadow:0 4px 12px rgba(0,0,0,.13)}
+.btn.secondary{background:linear-gradient(135deg,#fff4c6,#f1d66e);color:#29251a;border:1px solid #dfbd43}
+.btn.danger{background:#fff0ef;color:#a52b2b;border:1px solid #e7c2c0}
+.pill,.status{background:#fff1b8;color:#66500a;border:1px solid #e7ce70}
+.status.synced{background:#e4eee7;color:#245b3c;border-color:#c4d8ca}
+.tablewrap{border-color:#cbd0d5}th{background:#dfe3e7;color:#555d65}td{color:#24282c}tbody tr:hover{background:#fff8df}
+.field input,.field select,.field textarea{background:#fff;border-color:#c7cdd2;color:#17191c}
+.hint{background:#fff8df;border-color:#e6cf78;color:#62521e}
+#trafficSection{background:linear-gradient(145deg,#fff,#e9ecef)}
+#trafficBuy{color:#333940}#trafficSell{color:#b83232}
+.login h2{color:#202326}.offline{background:#fff1bf;color:#66500a}.online{background:#e4eee7;color:#245b3c}
+footer{color:#747b83}
+
+
+.entry-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.entry-choice{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:16px;border:1px solid #cbd0d5;border-radius:15px;background:linear-gradient(145deg,#fff,#e9ecef);color:#202326;box-shadow:0 5px 15px rgba(0,0,0,.055);transition:.18s}
+.entry-choice:hover{transform:translateY(-2px);border-color:#d6aa19;box-shadow:0 9px 22px rgba(180,140,0,.14)}
+.entry-choice span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#f8e8a9;color:#292b2e;font-size:19px}
+.entry-choice b{font-size:13px}.entry-choice small{font-size:11px;color:#72777c}
+@media(max-width:650px){.entry-menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.entry-choice{padding:12px}}
+
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">JSA</div><div><h1>JSA GROUP</h1><small>Management Keuangan Terpusat</small></div></div><div id="net" class="offline">Memeriksa koneksi…</div></header>
+<main id="loginView" class="login">
+  <h2>Masuk aplikasi</h2><div class="muted">Pilih akun untuk membuka ruang kerja.</div>
+  <div class="field"><label>AKUN</label><select id="account"><option value="owner">Pemilik — Akses seluruh cabang</option><option value="c1">Admin — RAM JSA 01</option><option value="c2">Admin — RAM JSA 02</option><option value="c3">Admin — RAM JSA 03</option><option value="c4">Admin — RAM JSA 04</option></select></div>
+  <div class="field"><label>PIN DEMO</label><input id="pin" type="password" inputmode="numeric" placeholder="Masukkan PIN"></div>
+  <button class="btn" onclick="login()">Masuk</button>
+  <div class="hint"><b>Akun demo awal</b><br>Pemilik: 123456<br>Admin semua cabang: 111111<br>Ganti PIN dan aktifkan autentikasi server sebelum penggunaan nyata.</div>
+</main>
+<main id="appView" class="wrap hidden">
+ <div class="topline"><div><div class="muted" id="welcome">Dashboard</div><h2 id="pageTitle" style="margin:3px 0">Ringkasan seluruh cabang</h2></div><div class="actions" style="margin:0"><span class="pill" id="rolePill"></span><button class="btn secondary" onclick="logout()">Keluar</button></div></div>
+ <section id="ownerHome">
+  <div class="grid">
+   <div class="card metric"><small>Total saldo kas</small><strong id="mCash">Rp0</strong></div>
+   <div class="card metric"><small>Total saldo bank</small><strong id="mBank">Rp0</strong></div>
+   <div class="card metric"><small>Total estimasi keuntungan bersih*</small><strong id="mProfit">Rp0</strong></div>
+   
+  </div>
+  <div class="section panel" id="monitoringSection">
+   <div class="topline"><div><h2 style="margin:0">Pengawasan otomatis cabang</h2><span class="muted" style="font-size:12px">Peringatan berdasarkan transaksi dan saldo yang tercatat</span></div><span class="pill" id="monitorStatus">Memeriksa…</span></div>
+   <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="monitorMetrics">
+    <div class="card metric"><small>Total cabang</small><strong>4</strong></div>
+    <div class="card metric"><small>Cabang aktif hari ini</small><strong>0</strong></div>
+    <div class="card metric"><small>Total pembelian</small><strong>Rp0</strong></div>
+    <div class="card metric"><small>Keuntungan estimasi</small><strong>Rp0</strong></div>
+   </div>
+   <div style="border-top:1px solid var(--line);margin-top:17px;padding-top:16px">
+    <h2 style="margin:0 0 12px">Notifikasi pengawasan</h2>
+    <div id="monitorAlerts" style="display:grid;gap:10px"><div class="muted">Belum ada data pengawasan.</div></div>
+   </div>
+  </div>
+  <div class="section"><h2>Ringkasan cabang</h2><div class="branch-grid" id="branchCards"></div></div>
+   <div class="section panel" id="trafficSection">
+    <div class="topline"><div><h2 style="margin:0">Grafik trafik pembelian & penjualan</h2><span class="muted" style="font-size:12px">Pantau aktivitas masing-masing cabang</span></div></div>
+    <div class="formgrid">
+     <div class="field"><label>CABANG</label><select id="trafficBranch"><option value="all">Semua cabang</option><option value="c1">RAM JSA 01</option><option value="c2">RAM JSA 02</option><option value="c3">RAM JSA 03</option><option value="c4">RAM JSA 04</option></select></div>
+     <div class="field"><label>PERIODE</label><select id="trafficPeriod"><option value="daily">Harian</option><option value="weekly">Mingguan</option><option value="monthly">Bulanan</option><option value="yearly">Tahunan</option></select></div>
+     <div class="field"><label>TANGGAL ACUAN</label><input id="trafficDate" type="date"></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+     <div class="card metric"><small>Total pembelian</small><strong id="trafficBuy">Rp0</strong></div>
+     <div class="card metric"><small>Total penjualan</small><strong id="trafficSell">Rp0</strong></div>
+    </div>
+    <div style="margin-top:16px;overflow-x:auto"><canvas id="trafficChart" height="260" style="width:100%;min-width:320px;max-height:300px"></canvas></div>
+    <div id="trafficBreakdown" class="tablewrap" style="margin-top:12px"></div>
+   </div>
+  <div class="section panel"><div class="topline"><h2 style="margin:0">Aktivitas transaksi terbaru</h2><button class="btn secondary" onclick="exportCSV()">Ekspor CSV</button></div><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Cabang</th><th>Jenis</th><th>Keterangan</th><th>Nominal</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+  <p class="muted" style="font-size:11px">*Estimasi sederhana: penjualan pabrik − pembelian TBS − operasional − gaji. Belum merupakan laba akuntansi final; perlu rekonsiliasi tonase, persediaan, potongan, dan hutang.</p>
+ </section>
+ <section id="branchHome" class="hidden">
+  <div class="panel"><div class="topline"><div><h2 id="branchName" style="margin:0">Cabang</h2><span class="muted" id="branchCaption">Ruang kerja cabang</span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button id="ownerBackBtn" class="btn secondary hidden" onclick="returnOwnerHome()">← Kembali ke tampilan pemilik</button><span class="pill">Data cabang terpisah</span></div></div>
+   <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card metric"><small>Total pembelian TBS</small><strong id="bBuy">Rp0</strong><span class="muted" id="bBuyWeight">0 kg</span></div>
+    <div class="card metric"><small>Total penjualan pabrik</small><strong id="bSell">Rp0</strong><span class="muted" id="bSellWeight">0 kg</span></div>
+    <div class="card metric"><small>Saldo kas</small><strong id="bCash">Rp0</strong></div>
+    <div class="card metric"><small>Saldo bank</small><strong id="bBank">Rp0</strong></div>
+    <div class="card metric"><small>Total hutang supplier cabang</small><strong id="bSupplierDebt">Rp0</strong></div>
+    <div class="card metric"><small>Total cicilan supplier cabang</small><strong id="bSupplierInstallment">Rp0</strong></div>
+    <div class="card metric"><small>Jumlah transaksi</small><strong id="bCount">0</strong></div>
+   </div>
+  </div>
+  <div class="tabs"><button class="tab active" onclick="showTab('entry',this)">Input transaksi</button><button class="tab" onclick="showTab('history',this)">Riwayat</button><button class="tab" onclick="showTab('report',this)">Laporan</button></div>
+  <div id="entryTab" class="panel">
+   <h2>Menu input cabang</h2>
+   <p class="muted" style="font-size:12px;margin-top:-5px">Pilih menu sesuai jenis pekerjaan. Setiap menu mencatat data ke cabang yang sedang dibuka.</p>
+   <div class="entry-menu" id="entryMenu">
+    <button class="entry-choice" onclick="selectEntry('pembelian')"><span>🌴</span><b>Pembelian TBS</b><small>Catat pembelian dari supplier</small></button>
+    <button class="entry-choice" onclick="selectEntry('penjualan')"><span>🏭</span><b>Penjualan pabrik</b><small>Catat penjualan dan tonase</small></button>
+    <button class="entry-choice" onclick="selectEntry('kas_masuk')"><span>＋</span><b>Kas masuk</b><small>Penerimaan uang cabang</small></button>
+    <button class="entry-choice" onclick="selectEntry('kas_keluar')"><span>－</span><b>Kas keluar</b><small>Pembayaran dan pengeluaran</small></button>
+    <button class="entry-choice" onclick="selectEntry('operasional')"><span>⚙</span><b>Biaya operasional</b><small>Uang jalan, muat, dan biaya lain</small></button>
+    <button class="entry-choice" onclick="openSupplierPanel()"><span>👥</span><b>Data supplier</b><small>Tambah dan kelola supplier cabang</small></button>
+    <button class="entry-choice" onclick="openPayrollMenu()"><span>👷</span><b>Gaji karyawan</b><small>Input gaji dan kelola data karyawan</small></button>
+   </div>
+   <div id="payrollMenuPanel" class="hidden">
+    <div class="topline"><h2 style="margin:0">Menu gaji karyawan</h2><button class="btn secondary" onclick="backToEntryMenu()">← Kembali ke menu</button></div>
+    <div class="entry-menu">
+     <button class="entry-choice" onclick="selectEntry('gaji_bongkar_muat')"><span>💵</span><b>Input gaji karyawan</b><small>Catat pembayaran gaji dan status belum bayar</small></button>
+     <button class="entry-choice" onclick="openEmployeeData()"><span>👥</span><b>Data karyawan</b><small>Tambah dan lihat daftar karyawan cabang</small></button>
+    </div>
+   </div>
+   <div id="employeeDataPanel" class="hidden" style="margin-top:16px">
+    <div class="topline"><h2 style="margin:0">Data karyawan cabang</h2><button class="btn secondary" onclick="openPayrollMenu()">← Kembali</button></div>
+    <div class="formgrid">
+     <div class="field"><label>NAMA KARYAWAN</label><input id="employeeName" placeholder="Nama lengkap"></div>
+     <div class="field"><label>BAGIAN</label><select id="employeeRole"><option value="Bongkar muat">Bongkar muat</option><option value="Sopir">Sopir</option><option value="Kasir">Kasir</option><option value="Admin">Admin</option><option value="Mandor">Mandor</option><option value="Manajer">Manajer</option></select></div>
+     <div class="field"><label>NO. TELEPON</label><input id="employeePhone" placeholder="Nomor telepon"></div>
+     <div class="field"><label>JENIS UPAH</label><select id="employeeWageType"><option value="Bulanan">Bulanan</option><option value="Harian">Harian</option><option value="Borongan">Borongan</option></select></div>
+     <div class="field"><label>AMBIL CASBON (RP)</label><input id="employeeCasbon" inputmode="numeric" placeholder="0" oninput="formatNumberField(this)"></div>
+     <div class="field"><label>METODE PEMBAYARAN CASBON</label><select id="employeeCasbonMethod"><option value="Kas">Kas</option><option value="Bank">Bank</option><option value="Lainnya (non saldo)">Lainnya (non saldo)</option></select></div>
+     <div class="field"><label>STATUS</label><select id="employeeStatus"><option>Aktif</option><option>Nonaktif</option></select></div>
+    </div>
+    <div class="actions"><button class="btn" onclick="saveEmployee()">Simpan karyawan</button><button class="btn secondary" onclick="clearEmployeeForm()">Kosongkan</button></div>
+    <div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Nama</th><th>Bagian</th><th>Telepon</th><th>Jenis upah</th><th>Sisa casbon</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="employeeRows"></tbody></table></div>
+    <div id="employeeCasbonPanel" class="card hidden" style="margin-top:16px;padding:16px">
+     <div class="topline"><h3 id="employeeCasbonTitle" style="margin:0">Cicilan/pengembalian casbon</h3><button class="btn secondary" onclick="closeEmployeeCasbonPanel()">Tutup</button></div>
+     <div id="employeeCasbonForm">
+      <div class="field"><label>TANGGAL POTONGAN</label><input type="date" id="employeeCasbonDate"></div>
+      <div class="field"><label>NOMINAL CICILAN CASBON (RP)</label><input id="employeeCasbonCut" inputmode="numeric" placeholder="0" oninput="formatNumberField(this)"></div>
+      <div class="field"><label>METODE PENERIMAAN CICILAN</label><select id="employeeCasbonCutMethod"><option value="Kas">Kas</option><option value="Bank">Bank</option><option value="Lainnya (non saldo)">Lainnya (non saldo)</option></select></div>
+      <div class="field"><label>KETERANGAN</label><input id="employeeCasbonNote" placeholder="Catatan cicilan/pengembalian casbon"></div>
+      <button class="btn" onclick="saveEmployeeCasbonCut()">Simpan cicilan casbon</button>
+     </div>
+     <div id="employeeCasbonHistoryWrap" class="tablewrap hidden" style="margin-top:14px"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Nominal</th><th>Sisa casbon</th><th>Keterangan</th></tr></thead><tbody id="employeeCasbonHistoryRows"></tbody></table></div>
+    </div>
+   </div>
+   <div id="txFormPanel" class="panel hidden" style="margin-top:16px">
+    <div class="topline"><h2 id="txFormTitle" style="margin:0">Input transaksi</h2><button class="btn secondary" onclick="backToEntryMenu()">← Kembali</button></div>
+   <div class="formgrid">
+    <div class="field"><label>TANGGAL</label><input id="txDate" type="date"></div>
+    <div class="field"><label>JENIS TRANSAKSI</label><select id="txType" onchange="updateFields()"><option value="pembelian">Pembelian TBS</option><option value="penjualan">Penjualan pabrik</option><option value="kas_masuk">Kas masuk</option><option value="kas_keluar">Kas keluar / pembayaran</option><option value="operasional">Biaya operasional</option><option value="gaji_bongkar_muat">Gaji bongkar muat</option><option value="gaji_sopir">Gaji sopir</option><option value="gaji_kasir">Gaji kasir</option><option value="gaji_admin">Gaji admin</option><option value="gaji_mandor">Gaji mandor</option><option value="gaji_manajer">Gaji manajer</option><option value="cicilan_hutang_supplier">Cicilan hutang supplier</option></select></div>
+    <div class="field"><label>PIHAK / NAMA</label><input id="txParty" placeholder="Nama supplier, pabrik, karyawan, dll."></div>
+    <div class="field"><label>TONASE (KG) — JIKA ADA</label><input id="txWeight" type="text" inputmode="numeric" placeholder="0" oninput="formatNumberField(this);calcTotal()"></div>
+    <div class="field"><label>HARGA PER KG — JIKA ADA</label><input id="txPrice" type="text" inputmode="numeric" placeholder="0" oninput="formatNumberField(this);calcTotal()"></div>
+    <div class="field"><label>NOMINAL (RP)</label><input id="txAmount" type="text" inputmode="numeric" placeholder="Masukkan nominal" oninput="formatNumberField(this);manualAmount=true;updatePurchaseDebtLimit()"></div>
+    <div class="field"><label>METODE PEMBAYARAN</label><select id="txMethod"><option value="Kas">Kas</option><option value="Bank">Bank</option><option value="Lainnya (non saldo)">Lainnya (non saldo)</option><option value="Belum bayar">Belum bayar</option></select></div>
+    <div class="field"><label>ARAH SALDO</label><select id="txDirection"><option value="auto">Otomatis sesuai jenis</option><option value="in">Masuk</option><option value="out">Keluar</option><option value="none">Tidak mengubah saldo</option></select></div>
+    <div class="field full"><label>KETERANGAN</label><textarea id="txNote" rows="2" placeholder="Catatan transaksi, nomor nota, dll."></textarea></div>
+   </div>
+   <div class="actions"><button class="btn" onclick="saveTx()">Simpan transaksi</button><button class="btn secondary" onclick="resetForm()">Kosongkan</button></div>
+   <p class="muted" style="font-size:11px">Transaksi tersimpan di perangkat ini. Status sinkronisasi lintas perangkat belum aktif sampai proyek database Supabase dikonfigurasi.</p>
+   </div>
+   </div>
+   <div id="supplierPanel" class="hidden" style="margin-top:16px">
+    <div class="topline"><h2 style="margin:0">Data supplier cabang</h2><button class="btn secondary" onclick="backToEntryMenu()">← Kembali ke menu</button></div>
+    <div class="formgrid">
+     <div class="field"><label>NAMA SUPPLIER</label><input id="supplierName" placeholder="Nama supplier"></div>
+     <div class="field"><label>NOMOR TELEPON</label><input id="supplierPhone" placeholder="Nomor telepon"></div>
+     <div class="field full"><label>ALAMAT</label><input id="supplierAddress" placeholder="Alamat supplier"></div>
+     <div class="field"><label>TAMBAH HUTANG (RP)</label><input id="supplierAddDebt" type="text" inputmode="numeric" placeholder="Masukkan tambahan hutang" oninput="formatNumberField(this)"></div>
+     <div class="field"><label>POTONGAN CICILAN (RP)</label><input id="supplierInstallment" type="text" inputmode="numeric" placeholder="Masukkan potongan cicilan" oninput="formatNumberField(this)"></div>
+     <div class="field"><label>METODE PEMBAYARAN</label><select id="supplierMethod"><option value="Kas">Cash / Kas</option><option value="Bank">Bank</option><option value="Lainnya (non saldo)">Lainnya (non saldo)</option></select></div>
+     <div class="field full"><label>KETERANGAN</label><textarea id="supplierNote" rows="2" placeholder="Catatan supplier"></textarea></div>
+    </div>
+    <div class="actions"><button class="btn" onclick="saveSupplier()">Simpan supplier</button><button class="btn secondary" onclick="clearSupplierForm()">Kosongkan</button></div>
+    <div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Nama supplier</th><th>Telepon</th><th>Alamat</th><th>Tambah hutang</th><th>Potongan cicilan</th><th>Metode pembayaran</th><th>Sisa hutang</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="supplierRows"></tbody></table></div>
+    <div id="supplierHistoryPanel" class="panel hidden" style="margin-top:16px">
+     <div class="topline"><div><h2 id="supplierHistoryTitle" style="margin:0">Riwayat hutang supplier</h2><small id="supplierHistorySummary" class="muted"></small></div><button class="btn secondary" onclick="closeSupplierHistory()">Tutup riwayat</button></div>
+     <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Aktivitas</th><th>Metode</th><th>Keterangan</th><th>Nominal</th><th>Dampak saldo</th></tr></thead><tbody id="supplierHistoryRows"></tbody></table></div>
+    </div>
+   </div>
+  </div>
+  <div id="historyTab" class="panel hidden">
+    <div class="topline"><h2 style="margin:0">Riwayat transaksi</h2><button class="btn secondary" onclick="exportCSV()">Ekspor CSV</button></div>
+    <div class="card" style="margin-bottom:14px">
+     <h3 style="margin:0 0 12px">Ekspor laporan PDF</h3>
+     <div class="formgrid">
+      <div class="field"><label>JENIS LAPORAN</label><select id="pdfCategory"><option value="all">Semua transaksi</option><option value="pembelian">Pembelian TBS</option><option value="penjualan">Penjualan pabrik</option><option value="gaji">Gaji karyawan</option><option value="cicilan_hutang_supplier">Cicilan hutang supplier</option><option value="kas_masuk">Kas masuk</option><option value="kas_keluar">Kas keluar</option><option value="operasional">Biaya operasional</option></select></div>
+      <div class="field"><label>NAMA KARYAWAN / PIHAK (OPSIONAL)</label><input id="pdfName" placeholder="Cari berdasarkan nama"></div>
+      <div class="field"><label>PROFESI / BAGIAN GAJI</label><select id="pdfProfession"><option value="all">Semua profesi</option><option value="gaji_bongkar_muat">Bongkar muat</option><option value="gaji_sopir">Sopir</option><option value="gaji_kasir">Kasir</option><option value="gaji_admin">Admin</option><option value="gaji_mandor">Mandor</option><option value="gaji_manajer">Manajer</option></select></div>
+      <div class="field full"><label>EKSPOR PDF BERDASARKAN KETERANGAN</label><select id="pdfNote"><option value="all">Semua keterangan</option></select><small class="muted">Pilih satu keterangan untuk mencetak hanya transaksi dengan keterangan tersebut.</small></div>
+     </div>
+     <div class="actions"><button class="btn" onclick="exportHistoryPDF()">Ekspor PDF</button></div>
+     <p class="muted" style="font-size:11px;margin-bottom:0">Pilih keterangan untuk mengekspor PDF khusus sesuai catatan transaksi. Pilih “Semua keterangan” untuk menyertakan seluruh transaksi. Laporan gaji juga dapat difilter berdasarkan nama karyawan dan profesi/bagian.</p>
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Pihak</th><th>Keterangan</th><th>Nominal</th><th>Metode</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+   </div>
+  <div id="reportTab" class="panel hidden"><h2>Laporan cabang</h2><div class="grid" style="grid-template-columns:repeat(2,1fr)" id="reportMetrics"></div><div class="actions"><button class="btn secondary" onclick="exportCSV()">Unduh CSV</button><button class="btn secondary" onclick="window.print()">Cetak / PDF</button></div></div>
+ </section>
+ <footer>JSA GROUP • Versi MVP 1.0 • Data demo tersimpan lokal di browser</footer>
+</main>
+<script>
+const branches=[{id:'c1',name:'RAM JSA 01'},{id:'c2',name:'RAM JSA 02'},{id:'c3',name:'RAM JSA 03'},{id:'c4',name:'RAM JSA 04'}];
+let user=null, manualAmount=false, editingTxId=null;
+const fmt=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const read=()=>JSON.parse(localStorage.getItem('jsa_transactions')||'[]');
+const write=x=>localStorage.setItem('jsa_transactions',JSON.stringify(x));
+function login(){let a=document.getElementById('account').value,p=document.getElementById('pin').value;if((a==='owner'&&p!=='123456')||(a!=='owner'&&p!=='111111')){alert('PIN demo tidak sesuai.');return}user=a;document.getElementById('loginView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');document.getElementById('welcome').textContent=a==='owner'?'Selamat datang, Pemilik':'Selamat datang, Admin cabang';document.getElementById('rolePill').textContent=a==='owner'?'PEMILIK':'ADMIN CABANG';document.getElementById('ownerHome').classList.toggle('hidden',a!=='owner');document.getElementById('branchHome').classList.toggle('hidden',a==='owner');if(a==='owner'){document.getElementById('trafficDate').value=new Date().toISOString().slice(0,10);renderOwner();renderTraffic()}else{document.getElementById('branchName').textContent=branches.find(b=>b.id===a).name;document.getElementById('pageTitle').textContent='Ruang kerja cabang';document.getElementById('txDate').value=new Date().toISOString().slice(0,10);renderBranch()}}
+function logout(){user=null;document.getElementById('appView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden');document.getElementById('pin').value=''}
+function sums(arr){let s={cash:0,bank:0,buy:0,sell:0,ops:0,pay:0,debt:0};arr.forEach(t=>{const unpaidPurchase=t.type==='pembelian'&&t.paymentStatus==='belum_bayar';const balanceAmount=t.balanceAmount==null?t.amount:+t.balanceAmount;if(!unpaidPurchase&&t.method==='Kas')s.cash+=t.flow==='in'?balanceAmount:t.flow==='out'?-balanceAmount:0;if(!unpaidPurchase&&t.method==='Bank')s.bank+=t.flow==='in'?balanceAmount:t.flow==='out'?-balanceAmount:0;if(t.type==='pembelian')s.buy+=t.amount;if(t.type==='penjualan')s.sell+=t.amount;if(t.type==='operasional')s.ops+=t.amount;if(t.type==='gaji'||String(t.type).startsWith('gaji_'))s.pay+=t.amount;if(t.type==='hutang')s.debt+=t.amount;if(t.type==='cicilan_hutang_supplier')s.debt-=t.amount});return s}
+function renderOwner(){let all=read(),s=sums(all);mCash.textContent=fmt(s.cash);mBank.textContent=fmt(s.bank);mProfit.textContent=fmt(s.sell-s.buy-s.ops-s.pay);renderMonitoring(all,s);const suppliers=supplierStore();branchCards.innerHTML=branches.map(b=>{let x=all.filter(t=>t.branch===b.id),z=sums(x),profit=z.sell-z.buy-z.ops-z.pay,debt=suppliers.filter(q=>q.branch===b.id).reduce((sum,q)=>sum+Math.max(0,q.debtBalance==null?(+q.addDebt||0)-(+q.installment||0):(+q.debtBalance||0)),0);return `<button class="branch" onclick="openBranch('${b.id}')"><span class="symbol">▦</span><b>${b.name}</b><span class="sub">${x.length} transaksi • Kas ${fmt(z.cash)} • Bank ${fmt(z.bank)}</span><span class="sub" style="display:block;margin-top:5px;color:#16804a;font-weight:800">Buka cabang & kelola transaksi →</span><span class="sub" style="margin-top:8px">Total hutang supplier cabang</span><strong style="display:block;font-size:18px;color:#b7791f">${fmt(debt)}</strong><span class="sub" style="margin-top:8px">Estimasi keuntungan bersih</span><strong style="display:block;font-size:18px;color:${profit>=0?'#16804a':'#c0392b'}">${fmt(profit)}</strong></button>`}).join('');recentRows.innerHTML=all.slice().sort((a,b)=>b.created-a.created).slice(0,12).map(t=>`<tr><td>${t.date}</td><td>${branchName(t.branch)}</td><td>${label(t.type)}</td><td>${esc(t.party||t.note||'-')}</td><td class="num">${fmt(t.amount)}</td></tr>`).join('')||'<tr><td colspan="5">Belum ada transaksi.</td></tr>'}
+function renderMonitoring(all=read(),s=sums(all)){
+ const now=new Date();const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ const active=branches.filter(b=>all.some(t=>t.branch===b.id&&t.date===today));
+ const profit=s.sell-s.buy-s.ops-s.pay;
+ monitorMetrics.innerHTML=[['Total cabang',branches.length],['Cabang aktif hari ini',active.length],['Total pembelian',fmt(s.buy)],['Keuntungan estimasi',fmt(profit)]].map(a=>`<div class="card metric"><small>${a[0]}</small><strong>${a[1]}</strong></div>`).join('');
+ const alerts=[];
+ branches.forEach(b=>{const rows=all.filter(t=>t.branch===b.id),todayRows=rows.filter(t=>t.date===today),z=sums(rows);
+  if(todayRows.length) alerts.push({kind:'ok',icon:'✓',text:`${b.name}: aktivitas hari ini tercatat (${todayRows.length} transaksi).`});
+  else alerts.push({kind:'warn',icon:'!',text:`${b.name}: belum ada transaksi yang tercatat hari ini.`});
+  if(z.cash<0||z.bank<0) alerts.push({kind:'bad',icon:'!',text:`${b.name}: saldo ${z.cash<0?'kas':''}${z.cash<0&&z.bank<0?' dan ':''}${z.bank<0?'bank':''} negatif. Periksa transaksi dan saldo awal.`});
+  const big=todayRows.filter(t=>Number(t.amount)>=50000000);
+  big.forEach(t=>alerts.push({kind:'warn',icon:'!',text:`${b.name}: transaksi besar ${fmt(t.amount)} (${label(t.type)}) perlu diverifikasi.`}));
+ });
+ monitorStatus.textContent=alerts.some(a=>a.kind!=='ok')?'Perlu diperiksa':'Semua normal';
+ monitorStatus.style.background=alerts.some(a=>a.kind==='bad')?'#ffe5e3':alerts.some(a=>a.kind==='warn')?'#fff2bf':'#e1f5e5';
+ monitorStatus.style.color=alerts.some(a=>a.kind==='bad')?'#a51f1f':alerts.some(a=>a.kind==='warn')?'#765300':'#17643a';
+ monitorAlerts.innerHTML=alerts.map(a=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;background:${a.kind==='ok'?'#eff8f1':a.kind==='bad'?'#fff0ef':'#fff8e7'};color:${a.kind==='ok'?'#17643a':a.kind==='bad'?'#a51f1f':'#79520b'}"><b style="width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:${a.kind==='ok'?'#d6efdc':a.kind==='bad'?'#ffd9d5':'#ffebbd'}">${a.icon}</b><span style="font-size:13px">${a.text}</span></div>`).join('');
+}
+function openBranch(id){if(!branches.some(b=>b.id===id))return;user=id;ownerHome.classList.add('hidden');branchHome.classList.remove('hidden');ownerBackBtn.classList.remove('hidden');branchName.textContent=branches.find(b=>b.id===id).name;branchCaption.textContent='Mode pemilik • Akses penuh: input transaksi, edit, hapus, supplier, dan laporan cabang';pageTitle.textContent='Kelola transaksi cabang';rolePill.textContent='PEMILIK • '+branchName.textContent;document.getElementById('txDate').value=new Date().toISOString().slice(0,10);renderBranch()}
+function returnOwnerHome(){branchHome.classList.add('hidden');ownerHome.classList.remove('hidden');ownerBackBtn.classList.add('hidden');pageTitle.textContent='Dashboard pemilik';rolePill.textContent='PEMILIK';user='owner';renderOwner();renderTraffic()}
+function renderBranch(){let x=read().filter(t=>t.branch===user),s=sums(x);renderPdfNoteOptions(x);let buyWeight=x.filter(t=>t.type==='pembelian').reduce((a,t)=>a+(+t.weight||0),0);let sellWeight=x.filter(t=>t.type==='penjualan').reduce((a,t)=>a+(+t.weight||0),0);const branchSuppliers=supplierStore().filter(q=>q.branch===user);const supplierDebt=branchSuppliers.reduce((sum,q)=>sum+Math.max(0,q.debtBalance==null?(+q.addDebt||0)-(+q.installment||0):(+q.debtBalance||0)),0);const supplierInstallments=branchSuppliers.reduce((sum,q)=>sum+(+q.installment||0),0);bBuy.textContent=fmt(s.buy);bBuyWeight.textContent=buyWeight.toLocaleString('id-ID')+' kg';bSell.textContent=fmt(s.sell);bSellWeight.textContent=sellWeight.toLocaleString('id-ID')+' kg';bCash.textContent=fmt(s.cash);bBank.textContent=fmt(s.bank);document.getElementById('bSupplierDebt').textContent=fmt(supplierDebt);document.getElementById('bSupplierInstallment').textContent=fmt(supplierInstallments);bCount.textContent=x.length;historyRows.innerHTML=x.slice().sort((a,b)=>b.created-a.created).map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.type==='operasional'?(t.operationCategory||'Biaya operasional'):label(t.type))}</td><td>${esc(t.party||'-')}</td><td>${esc(t.note||'-')}</td><td class="num">${fmt(t.amount)}</td><td>${esc(t.method||'-')} ${['pembelian','penjualan'].includes(t.type)?`<br><b>${t.paymentStatus==='belum_bayar'?'BELUM BAYAR':'SUDAH DIBAYAR'}</b>`:''}</td><td><span class="status">Lokal</span></td><td><button class="btn secondary" onclick="editTx('${t.id}')">Edit</button> <button class="btn danger" onclick="deleteTx('${t.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada transaksi.</td></tr>';reportMetrics.innerHTML=[['Pembelian TBS',s.buy],['Penjualan pabrik',s.sell],['Operasional',s.ops],['Total gaji seluruh bagian',s.pay],['Saldo kas',s.cash],['Saldo bank',s.bank]].map(a=>`<div class="card metric"><small>${a[0]}</small><strong>${fmt(a[1])}</strong></div>`).join('')}
+function renderPdfNoteOptions(rows=read().filter(t=>t.branch===user)){
+ const select=document.getElementById('pdfNote');if(!select)return;
+ const current=select.value||'all';
+ const notes=[...new Set(rows.map(t=>(t.note||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+ select.innerHTML='<option value="all">Semua keterangan</option>'+notes.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ select.value=notes.includes(current)?current:'all';
+}
+function selectEntry(type){
+ txType.value=type;manualAmount=false;const txTypeField=txType.closest('.field');if(txTypeField)txTypeField.classList.toggle('hidden',type==='operasional');document.getElementById('entryMenu').classList.add('hidden');document.getElementById('supplierPanel').classList.add('hidden');document.getElementById('txFormPanel').classList.remove('hidden');
+ const titles={pembelian:'Input Pembelian TBS',penjualan:'Input Penjualan Pabrik',kas_masuk:'Input Kas Masuk',kas_keluar:'Input Kas Keluar',operasional:'Input Biaya Operasional',gaji_bongkar_muat:'Input Gaji Karyawan'};
+ document.getElementById('txFormTitle').textContent=titles[type]||'Input Transaksi';
+ let salary=document.getElementById('salaryPartField');if(salary)salary.remove();
+ let op=document.getElementById('operationTypeField');if(op)op.remove();
+ let purchaseDebt=document.getElementById('purchaseDebtField');if(purchaseDebt)purchaseDebt.remove();let purchaseSupplierField=document.getElementById('purchaseSupplierField');if(purchaseSupplierField)purchaseSupplierField.remove();
+ if(type==='pembelian'){const grid=document.querySelector('#txFormPanel .formgrid');const supplierField=document.createElement('div');supplierField.className='field full';supplierField.id='purchaseSupplierField';supplierField.innerHTML='<label>SUPPLIER</label><select id=\"purchaseSupplier\" onchange=\"updatePurchaseDebtLimit()\"><option value=\"\">Pilih supplier</option></select><small id=\"purchaseDebtInfo\" class=\"muted\">Pilih supplier untuk melihat sisa hutang.</small>';document.getElementById('txDate').closest('.field').insertAdjacentElement('afterend',supplierField);const debtField=document.createElement('div');debtField.className='field full';debtField.id='purchaseDebtField';debtField.innerHTML='<label>POTONGAN CICILAN HUTANG SUPPLIER (RP)</label><input id=\"purchaseDebtDeduction\" type=\"text\" inputmode=\"numeric\" value=\"0\" oninput=\"formatNumberField(this);updatePurchaseDebtLimit()\">';document.getElementById('txAmount').closest('.field').insertAdjacentElement('afterend',debtField);const balanceField=document.createElement('div');balanceField.className='field full';balanceField.id='purchaseBalanceField';balanceField.innerHTML='<label>SISA BAYAR (RP)</label><input id="purchaseBalance" type="text" readonly value="0" aria-label="Sisa bayar pembelian TBS">';debtField.insertAdjacentElement('afterend',balanceField);const methodField=document.getElementById('txMethod').closest('.field');balanceField.insertAdjacentElement('afterend',methodField);const directionField=document.getElementById('txDirection').closest('.field');if(directionField)directionField.classList.add('hidden');const sel=document.getElementById('purchaseSupplier');supplierStore().filter(x=>x.branch===user).forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;sel.appendChild(o)});}
+ if(type==='operasional'){
+  const f=document.createElement('div');f.className='field full';f.id='operationTypeField';f.innerHTML='<label>JENIS TRANSAKSI</label><select id="operationType"><option value="Uang jalan sopir">Uang jalan sopir</option><option value="Ampang-ampang">Ampang-ampang</option><option value="Belanja part">Belanja part</option><option value="Belanja peralatan kantor">Belanja peralatan kantor</option></select>'; 
+  document.querySelector('#txFormPanel .formgrid').prepend(f);
+ }
+ if(type==='gaji_bongkar_muat'){
+  const grid=document.querySelector('#txFormPanel .formgrid');
+  const f=document.createElement('div');f.className='field';f.id='salaryPartField';f.innerHTML='<label>BAGIAN KARYAWAN</label><select id="salaryPart" onchange="txType.value=this.value;refreshSalaryEmployees()"><option value="gaji_bongkar_muat">Bongkar muat</option><option value="gaji_sopir">Sopir</option><option value="gaji_kasir">Kasir</option><option value="gaji_admin">Admin</option><option value="gaji_mandor">Mandor</option><option value="gaji_manajer">Manajer</option></select>';
+  const emp=document.createElement('div');emp.className='field';emp.id='salaryEmployeeField';emp.innerHTML='<label>NAMA KARYAWAN</label><select id="salaryEmployee" onchange="chooseSalaryEmployee()"><option value="">Pilih nama karyawan</option></select>';
+  const cut=document.createElement('div');cut.className='field';cut.id='salaryCasbonField';cut.innerHTML='<label>POTONG CASBON (RP)</label><input id="salaryCasbon" inputmode="numeric" value="0" oninput="formatNumberField(this);updateSalaryTotal()">';
+  const total=document.createElement('div');total.className='field';total.id='salaryTotalField';total.innerHTML='<label>TOTAL BAYAR (RP)</label><input id="salaryTotal" readonly value="0">';
+  const dateField=document.getElementById('txDate').closest('.field'),partyField=txParty.closest('.field'),amountField=txAmount.closest('.field'),methodField=txMethod.closest('.field'),noteField=txNote.closest('.field');
+  // Urutan form gaji: tanggal, nama karyawan, bagian, nominal, potong casbon, total bayar, metode, keterangan.
+  grid.append(dateField,emp,f,amountField,cut,total,methodField,noteField);
+  // Samakan susunan dan gaya form gaji dengan halaman Data Karyawan.
+  [dateField,emp,f,amountField,cut,total,methodField,noteField].forEach(field=>field.classList.remove('full'));
+  grid.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+  partyField.classList.add('hidden');partyField.setAttribute('aria-hidden','true');document.getElementById('txWeight').closest('.field').classList.add('hidden');document.getElementById('txPrice').closest('.field').classList.add('hidden');document.getElementById('txType').closest('.field').classList.add('hidden');document.getElementById('txDirection').closest('.field').classList.add('hidden');document.querySelectorAll('#txFormPanel .field').forEach(field=>{const label=field.querySelector('label');if(label&&label.textContent.trim().toUpperCase()==='SISA BAYAR (RP)')field.remove()});document.getElementById('purchaseBalanceField')?.remove();
+  document.getElementById('txFormPanel').style.padding='21px';
+  txAmount.closest('.field').querySelector('label').textContent='NOMINAL GAJI (RP)';txMethod.innerHTML='<option value="Kas">Kas</option><option value="Bank">Bank</option>';
+  methodField.querySelector('label').textContent='METODE BAYAR';noteField.querySelector('label').textContent='KETERANGAN';
+  refreshSalaryEmployees();
+ }
+ updateFields();
+}
+function refreshSalaryEmployees(){const sel=document.getElementById('salaryEmployee');if(!sel)return;const roleMap={gaji_bongkar_muat:'Bongkar muat',gaji_sopir:'Sopir',gaji_kasir:'Kasir',gaji_admin:'Admin',gaji_mandor:'Mandor',gaji_manajer:'Manajer'};const role=roleMap[document.getElementById('salaryPart')?.value||txType.value]||'Bongkar muat';const old=sel.value;sel.innerHTML='<option value="">Pilih nama karyawan</option>';employeeStore().filter(e=>e.branch===user&&e.status==='Aktif'&&e.role===role).forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.name;sel.appendChild(o)});if([...sel.options].some(o=>o.value===old))sel.value=old;chooseSalaryEmployee()}
+function chooseSalaryEmployee(){const id=document.getElementById('salaryEmployee')?.value;const e=employeeStore().find(x=>x.id===id&&x.branch===user);if(e){txParty.value=e.name;document.getElementById('salaryPart').value=({ 'Bongkar muat':'gaji_bongkar_muat','Sopir':'gaji_sopir','Kasir':'gaji_kasir','Admin':'gaji_admin','Mandor':'gaji_mandor','Manajer':'gaji_manajer'})[e.role]||'gaji_bongkar_muat';txType.value=document.getElementById('salaryPart').value;if(!editingTxId)txAmount.value=(+e.wage||0).toLocaleString('id-ID')}updateSalaryTotal()}
+function updateSalaryTotal(){const amount=parseNumber(txAmount.value),cut=parseNumber(document.getElementById('salaryCasbon')?.value||'0');const out=document.getElementById('salaryTotal');if(out)out.value=Math.max(0,amount-cut).toLocaleString('id-ID')}
+function updatePurchaseDebtLimit(){const sel=document.getElementById('purchaseSupplier'),input=document.getElementById('purchaseDebtDeduction'),info=document.getElementById('purchaseDebtInfo');if(!sel||!input||!info)return;const x=supplierStore().find(a=>a.id===sel.value&&a.branch===user);const debtBalance=x?(x.debtBalance==null?Math.max(0,(+x.addDebt||0)-(+x.installment||0)):+x.debtBalance):0;info.textContent=x?'Sisa hutang '+x.name+': '+fmt(debtBalance):'Pilih supplier untuk melihat sisa hutang.';input.max=debtBalance;if(parseNumber(input.value)>debtBalance)input.value=String(debtBalance).replace(/\B(?=(\d{3})+(?!\d))/g,'.');const total=parseNumber(document.getElementById('txAmount')?.value||'0'),deduction=parseNumber(input.value||'0');const out=document.getElementById('purchaseBalance');if(out)out.value=Math.max(0,total-deduction).toLocaleString('id-ID');}
+function employeeStore(){return JSON.parse(localStorage.getItem('jsa_employees')||'[]')}
+function employeeCasbonHistoryStore(){return JSON.parse(localStorage.getItem('jsa_employee_casbon_history')||'[]')}
+let activeCasbonEmployeeId='';
+function openPayrollMenu(){document.getElementById('entryMenu').classList.add('hidden');document.getElementById('txFormPanel').classList.add('hidden');document.getElementById('supplierPanel').classList.add('hidden');document.getElementById('employeeDataPanel').classList.add('hidden');document.getElementById('payrollMenuPanel').classList.remove('hidden')}
+function openEmployeeData(){document.getElementById('payrollMenuPanel').classList.add('hidden');document.getElementById('employeeDataPanel').classList.remove('hidden');renderEmployees()}
+function saveEmployee(){const name=document.getElementById('employeeName').value.trim();if(!name){alert('Nama karyawan wajib diisi.');return}let all=employeeStore();const id=(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),casbon=parseNumber(document.getElementById('employeeCasbon').value),method=document.getElementById('employeeCasbonMethod')?.value||'Kas';all.push({id,branch:user,name,role:document.getElementById('employeeRole').value,phone:document.getElementById('employeePhone').value.trim(),wageType:document.getElementById('employeeWageType').value,wage:0,casbon,casbonMethod:method,status:document.getElementById('employeeStatus').value});localStorage.setItem('jsa_employees',JSON.stringify(all));if(casbon>0){let h=employeeCasbonHistoryStore();h.push({id:(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),employeeId:id,branch:user,date:new Date().toISOString().slice(0,10),kind:'Ambil casbon',amount:casbon,balance:casbon,method,note:'Saldo casbon awal'});localStorage.setItem('jsa_employee_casbon_history',JSON.stringify(h));let txs=read();txs.push({id:(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),branch:user,date:new Date().toISOString().slice(0,10),type:'kas_keluar',party:name,amount:casbon,balanceAmount:casbon,method,paymentStatus:'lunas',flow:(method==='Kas'||method==='Bank')?'out':'none',note:'Pengambilan casbon karyawan',created:Date.now(),sync:'pending'});write(txs)}clearEmployeeForm();renderEmployees();alert('Data karyawan berhasil disimpan.')}
+function clearEmployeeForm(){['employeeName','employeePhone','employeeCasbon'].forEach(id=>document.getElementById(id).value='');document.getElementById('employeeRole').value='Bongkar muat';document.getElementById('employeeWageType').value='Bulanan';document.getElementById('employeeStatus').value='Aktif';document.getElementById('employeeCasbonMethod').value='Kas'}
+function renderEmployees(){const rows=employeeStore().filter(x=>x.branch===user);document.getElementById('employeeRows').innerHTML=rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.role)}</td><td>${esc(x.phone||'-')}</td><td>${esc(x.wageType)}</td><td class="num">${fmt(x.casbon||0)}</td><td>${esc(x.status)}</td><td><button class="btn secondary" onclick="openEmployeeCasbonCut('${x.id}')">Catat cicilan casbon</button> <button class="btn secondary" onclick="showEmployeeCasbonHistory('${x.id}')">Riwayat</button> <button class="btn danger" onclick="deleteEmployee('${x.id}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan="7">Belum ada data karyawan.</td></tr>'}
+function openEmployeeCasbonCut(id){const e=employeeStore().find(x=>x.id===id&&x.branch===user);if(!e)return;activeCasbonEmployeeId=id;document.getElementById('employeeCasbonPanel').classList.remove('hidden');document.getElementById('employeeCasbonTitle').textContent='Potongan casbon - '+e.name+' (sisa '+fmt(e.casbon||0)+')';document.getElementById('employeeCasbonForm').classList.remove('hidden');document.getElementById('employeeCasbonHistoryWrap').classList.add('hidden');document.getElementById('employeeCasbonDate').value=new Date().toISOString().slice(0,10);document.getElementById('employeeCasbonCut').value='';document.getElementById('employeeCasbonNote').value='';document.getElementById('employeeCasbonCutMethod').value='Kas';}
+function saveEmployeeCasbonCut(){const all=employeeStore(),i=all.findIndex(x=>x.id===activeCasbonEmployeeId&&x.branch===user),amount=parseNumber(document.getElementById('employeeCasbonCut').value),date=document.getElementById('employeeCasbonDate').value,method=document.getElementById('employeeCasbonCutMethod')?.value||'Kas',note=document.getElementById('employeeCasbonNote').value.trim();if(i<0||!date||amount<=0){alert('Isi tanggal dan nominal potongan yang benar.');return}const current=+all[i].casbon||0;if(amount>current){alert('Potongan melebihi sisa casbon karyawan.');return}all[i].casbon=current-amount;localStorage.setItem('jsa_employees',JSON.stringify(all));const h=employeeCasbonHistoryStore();h.push({id:(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),employeeId:all[i].id,branch:user,date,kind:'Cicilan casbon',amount,balance:all[i].casbon,method,note});localStorage.setItem('jsa_employee_casbon_history',JSON.stringify(h));let txs=read();txs.push({id:(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),branch:user,date,type:'kas_masuk',party:all[i].name,amount,balanceAmount:amount,method,paymentStatus:'lunas',flow:(method==='Kas'||method==='Bank')?'in':'none',note:'Cicilan/pengembalian casbon karyawan'+(note?' - '+note:''),created:Date.now(),sync:'pending'});write(txs);renderEmployees();renderBranch();document.getElementById('employeeCasbonTitle').textContent='Potongan casbon tersimpan - '+all[i].name+' (sisa '+fmt(all[i].casbon)+')';document.getElementById('employeeCasbonCut').value='';alert('Cicilan casbon berhasil dicatat sebagai kas masuk. Saldo Kas/Bank bertambah sesuai metode yang dipilih dan tercatat di laporan transaksi cabang.')}
+function showEmployeeCasbonHistory(id){const e=employeeStore().find(x=>x.id===id&&x.branch===user);if(!e)return;activeCasbonEmployeeId=id;const rows=employeeCasbonHistoryStore().filter(x=>x.employeeId===id&&x.branch===user).sort((a,b)=>String(b.date).localeCompare(String(a.date)));document.getElementById('employeeCasbonPanel').classList.remove('hidden');document.getElementById('employeeCasbonTitle').textContent='Riwayat casbon - '+e.name+' (sisa '+fmt(e.casbon||0)+')';document.getElementById('employeeCasbonForm').classList.add('hidden');document.getElementById('employeeCasbonHistoryWrap').classList.remove('hidden');document.getElementById('employeeCasbonHistoryRows').innerHTML=rows.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.kind)}${x.method?' ('+esc(x.method)+')':''}</td><td class="num">${fmt(x.amount)}</td><td class="num">${fmt(x.balance)}</td><td>${esc(x.note||'-')}</td></tr>`).join('')||'<tr><td colspan="5">Belum ada riwayat casbon.</td></tr>'}
+function closeEmployeeCasbonPanel(){document.getElementById('employeeCasbonPanel').classList.add('hidden');activeCasbonEmployeeId=''}
+function deleteEmployee(id){if(!confirm('Hapus data karyawan ini?'))return;localStorage.setItem('jsa_employees',JSON.stringify(employeeStore().filter(x=>!(x.id===id&&x.branch===user))));renderEmployees()}
+function backToEntryMenu(){['txFormPanel','supplierPanel','payrollMenuPanel','employeeDataPanel'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));document.getElementById('entryMenu').classList.remove('hidden');}
+function supplierStore(){return JSON.parse(localStorage.getItem('jsa_suppliers')||'[]')}
+function saveSupplier(){const name=document.getElementById('supplierName').value.trim();if(!name){alert('Nama supplier wajib diisi.');return}const addDebt=parseNumber(document.getElementById('supplierAddDebt').value),installment=parseNumber(document.getElementById('supplierInstallment').value),method=document.getElementById('supplierMethod').value,note=document.getElementById('supplierNote').value.trim();if(addDebt===0&&installment===0){alert('Masukkan tambahan hutang atau potongan cicilan.');return}if(addDebt>0&&installment>0){alert('Catat tambahan hutang dan cicilan secara terpisah agar arus saldo tercatat dengan benar.');return}if(method==='Belum bayar'){alert('Pilih Cash/Kas, Bank, atau Lainnya (non saldo).');return}const id=(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),date=new Date().toISOString().slice(0,10);let all=supplierStore();all.push({id,branch:user,name,phone:document.getElementById('supplierPhone').value.trim(),address:document.getElementById('supplierAddress').value.trim(),addDebt,installment,debtBalance:Math.max(0,addDebt-installment),method,note});localStorage.setItem('jsa_suppliers',JSON.stringify(all));if(addDebt>0||installment>0){let txs=read();txs.push({id:'supplier-'+id,branch:user,date,type:addDebt>0?'hutang':'cicilan_hutang_supplier',party:name,weight:0,price:0,amount:addDebt||installment,method, paymentStatus:'lunas',flow:addDebt>0?'out':'in',note:(addDebt>0?'Tambahan hutang supplier':'Cicilan hutang supplier')+(note?' - '+note:''),created:Date.now(),sync:'pending'});write(txs)}clearSupplierForm();renderSuppliers();if(typeof renderBranch==='function')renderBranch();if(typeof renderOwner==='function'&&user==='owner')renderOwner();alert(addDebt>0?'Tambahan hutang tersimpan. Saldo kas/bank berkurang sesuai metode.': 'Cicilan supplier tersimpan. Saldo kas/bank bertambah sesuai metode.')}
+function clearSupplierForm(){['supplierName','supplierPhone','supplierAddress','supplierAddDebt','supplierInstallment','supplierNote'].forEach(id=>document.getElementById(id).value='');document.getElementById('supplierMethod').value='Kas'}
+function renderSuppliers(){const rows=supplierStore().filter(x=>x.branch===user);document.getElementById('supplierRows').innerHTML=rows.map(x=>{const add=+x.addDebt||0,paid=+x.installment||0,balance=x.debtBalance==null?Math.max(0,add-paid):+x.debtBalance;return `<tr><td>${esc(x.name)}</td><td>${esc(x.phone||'-')}</td><td>${esc(x.address||'-')}</td><td class="num">${fmt(add)}</td><td class="num">${fmt(paid)}</td><td>${esc(x.method||'Kas')}</td><td class="num"><b>${fmt(balance)}</b></td><td>${esc(x.note||'-')}</td><td>${balance>0?`<button class="btn" onclick="recordSupplierInstallment('${x.id}')">Cicil hutang</button> `:''}<button class="btn secondary" onclick="viewSupplierHistory('${x.id}')">Riwayat</button> <button class="btn danger" onclick="deleteSupplier('${x.id}')">Hapus</button></td></tr>`}).join('')||'<tr><td colspan="9">Belum ada data supplier.</td></tr>'}
+function viewSupplierHistory(id){const supplier=supplierStore().find(x=>x.id===id&&x.branch===user);if(!supplier)return;const txs=read().filter(t=>t.branch===user&&(t.supplierId===id||t.id==='supplier-'+id)&&['hutang','cicilan_hutang_supplier'].includes(t.type)).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))||(a.created||0)-(b.created||0));let added=0,paid=0;txs.forEach(t=>{if(t.type==='hutang')added+=+t.amount||0;else paid+=+t.amount||0});const balance=Math.max(0,added-paid);document.getElementById('supplierHistoryTitle').textContent='Riwayat hutang: '+supplier.name;document.getElementById('supplierHistorySummary').textContent='Total tambahan hutang '+fmt(added)+' • Total cicilan '+fmt(paid)+' • Sisa hutang '+fmt(balance);document.getElementById('supplierHistoryRows').innerHTML=txs.map(t=>`<tr><td>${esc(t.date||'-')}</td><td>${t.type==='hutang'?'Tambah hutang':'Cicilan hutang'}</td><td>${esc(t.method||'-')}</td><td>${esc(t.note||'-')}</td><td class="num">${fmt(t.amount)}</td><td>${t.method==='Kas'?(t.type==='hutang'?'Kas berkurang':'Kas bertambah'):t.method==='Bank'?(t.type==='hutang'?'Bank berkurang':'Bank bertambah'):'Tidak mengubah saldo'}</td></tr>`).join('')||'<tr><td colspan="6">Belum ada riwayat hutang atau cicilan.</td></tr>';document.getElementById('supplierHistoryPanel').classList.remove('hidden')}
+function closeSupplierHistory(){document.getElementById('supplierHistoryPanel').classList.add('hidden')}
+function recordSupplierInstallment(id){const all=supplierStore(),i=all.findIndex(x=>x.id===id&&x.branch===user);if(i<0)return;const supplier=all[i],balance=supplier.debtBalance==null?Math.max(0,(+supplier.addDebt||0)-(+supplier.installment||0)):+supplier.debtBalance;if(balance<=0){alert('Supplier ini tidak memiliki sisa hutang.');return}const raw=prompt('Masukkan nominal cicilan. Sisa hutang: Rp'+balance.toLocaleString('id-ID'));if(raw===null)return;const amount=parseNumber(raw);if(!amount||amount<=0){alert('Nominal cicilan harus lebih dari nol.');return}if(amount>balance){alert('Nominal cicilan tidak boleh melebihi sisa hutang.');return}const methodRaw=prompt('Pilih metode pembayaran: ketik Kas, Bank, atau Lainnya',supplier.method||'Kas');if(methodRaw===null)return;const methodMap={'kas':'Kas','cash':'Kas','bank':'Bank','lainnya':'Lainnya (non saldo)','lainnya (non saldo)':'Lainnya (non saldo)'};const method=methodMap[String(methodRaw).trim().toLowerCase()];if(!method){alert('Metode harus Kas, Bank, atau Lainnya.');return}const note=prompt('Keterangan cicilan (opsional):','')||'';supplier.installment=(+supplier.installment||0)+amount;supplier.debtBalance=Math.max(0,balance-amount);all[i]=supplier;localStorage.setItem('jsa_suppliers',JSON.stringify(all));const txs=read();txs.push({id:(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),supplierId:id,branch:user,date:new Date().toISOString().slice(0,10),type:'cicilan_hutang_supplier',party:supplier.name,weight:0,price:0,amount,method,paymentStatus:'lunas',flow:'in',note:'Cicilan hutang supplier'+(note?' - '+note:''),created:Date.now(),sync:'pending'});write(txs);renderSuppliers();if(typeof renderBranch==='function')renderBranch();if(typeof renderOwner==='function'&&user==='owner')renderOwner();alert('Cicilan tersimpan. Sisa hutang supplier diperbarui dan saldo '+(method==='Kas'?'kas':method==='Bank'?'bank':'tidak berubah')+' disesuaikan.')}
+function deleteSupplier(id){const supplier=supplierStore().find(x=>x.id===id&&x.branch===user);if(!supplier)return;if(!confirm('Hapus data supplier beserta transaksi tambahan hutang/cicilannya? Saldo kas/bank akan dikoreksi otomatis sesuai transaksi yang dihapus.'))return;const linkedTxId='supplier-'+id;localStorage.setItem('jsa_suppliers',JSON.stringify(supplierStore().filter(x=>!(x.id===id&&x.branch===user))));const txs=read().filter(t=>!((t.id===linkedTxId||t.supplierId===id)&&t.branch===user));write(txs);renderSuppliers();if(typeof renderBranch==='function')renderBranch();if(typeof renderOwner==='function'&&user==='owner')renderOwner();alert('Data supplier dan transaksi terkait dihapus. Saldo kas/bank telah dikoreksi otomatis sesuai metode pembayaran dan arah transaksi.')}
+function openSupplierPanel(){document.getElementById('entryMenu').classList.add('hidden');document.getElementById('txFormPanel').classList.add('hidden');document.getElementById('supplierPanel').classList.remove('hidden');renderSuppliers()}
+function showTab(n,el){['entry','history','report'].forEach(x=>document.getElementById(x+'Tab').classList.toggle('hidden',x!==n));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function parseNumber(value){return Number(String(value||'').replace(/[^0-9]/g,''))||0}
+function formatNumberField(el){let n=parseNumber(el.value);el.value=el.value===''?'':n.toLocaleString('id-ID')}
+function updateFields(){manualAmount=false;const type=txType.value;const partyField=txParty.closest('.field');if(partyField)partyField.classList.toggle('hidden',type==='pembelian');const salaryType=type.startsWith('gaji_')||type==='gaji';const amountOnly=['kas_masuk','kas_keluar','operasional'].includes(type)||salaryType;const weightField=txWeight.closest('.field');const priceField=txPrice.closest('.field');const typeField=txType.closest('.field');if(weightField)weightField.classList.toggle('hidden',amountOnly);if(priceField)priceField.classList.toggle('hidden',amountOnly);if(typeField)typeField.classList.toggle('hidden',type==='operasional'||salaryType);if(amountOnly){txWeight.value='';txPrice.value='';}else{let w=parseNumber(txWeight.value),p=parseNumber(txPrice.value);if(w&&p)txAmount.value=(w*p).toLocaleString('id-ID')}let method=document.getElementById('txMethod');if(method){let unpaid=method.querySelector('option[value="Belum bayar"]');if(unpaid)unpaid.disabled=!(['pembelian','penjualan'].includes(type)||salaryType);if(!(['pembelian','penjualan'].includes(type)||salaryType)&&method.value==='Belum bayar')method.value='Kas'}const directionField=document.getElementById('txDirection')?.closest('.field');if(directionField)directionField.classList.toggle('hidden',type==='pembelian');if(type==='pembelian')updatePurchaseDebtLimit()}
+function calcTotal(){if(!manualAmount&&parseNumber(txWeight.value)){txAmount.value=(parseNumber(txWeight.value)*parseNumber(txPrice.value)).toLocaleString('id-ID')}}
+function resetForm(){['txParty','txWeight','txPrice','txAmount','txNote'].forEach(id=>document.getElementById(id).value='');if(document.getElementById('salaryCasbon'))document.getElementById('salaryCasbon').value='0';if(document.getElementById('salaryEmployee'))document.getElementById('salaryEmployee').value='';if(document.getElementById('salaryTotal'))document.getElementById('salaryTotal').value='0';manualAmount=false}
+function saveTx(){let type=txType.value,amount=parseNumber(txAmount.value),weight=parseNumber(txWeight.value),price=parseNumber(txPrice.value);if(!txDate.value||!amount||amount<0){alert('Tanggal dan nominal wajib diisi.');return}let paymentStatus=(['pembelian','penjualan'].includes(type)||type.startsWith('gaji_')||type==='gaji')?(txMethod.value==='Belum bayar'?'belum_bayar':'lunas'):'lunas';let dir=txDirection.value;if(dir==='auto')dir=['penjualan','kas_masuk'].includes(type)?'in':['pembelian','kas_keluar','operasional'].includes(type)||type.startsWith('gaji_')?'out':'none';if(type==='pembelian')dir=paymentStatus==='belum_bayar'?'none':'out';if(type==='penjualan'&&paymentStatus==='belum_bayar')dir='none';if((type.startsWith('gaji_')||type==='gaji')&&paymentStatus==='belum_bayar')dir='none';if(type==='cicilan_hutang_supplier'&&txDirection.value==='auto')dir='out';let supplierId='',debtDeduction=0,balanceAmount=amount;if(type==='pembelian'){supplierId=document.getElementById('purchaseSupplier')?.value||'';debtDeduction=parseNumber(document.getElementById('purchaseDebtDeduction')?.value||'0');if(debtDeduction>0&&!supplierId){alert('Pilih supplier untuk potongan cicilan hutang.');return}const supplier=supplierStore().find(x=>x.id===supplierId&&x.branch===user);const debtBalance=supplier?(supplier.debtBalance==null?Math.max(0,(+supplier.addDebt||0)-(+supplier.installment||0)):+supplier.debtBalance):0;if(debtDeduction>debtBalance){alert('Potongan cicilan melebihi sisa hutang supplier.');return}if(debtDeduction>amount){alert('Potongan cicilan tidak boleh melebihi total pembelian TBS.');return}balanceAmount=Math.max(0,amount-debtDeduction)}const isSalary=type.startsWith('gaji_')||type==='gaji';const salaryCasbon=isSalary?parseNumber(document.getElementById('salaryCasbon')?.value||'0'):0;const salaryTotal=isSalary?Math.max(0,amount-salaryCasbon):amount;if(isSalary&&salaryCasbon>amount){alert('Potong casbon tidak boleh melebihi nominal gaji.');return}if(isSalary&&!txParty.value.trim()){alert('Pilih nama karyawan dari data karyawan.');return}let a=read();const selectedSupplier=type==='pembelian'?supplierStore().find(x=>x.id===supplierId&&x.branch===user):null;let tx={id:editingTxId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),branch:user,date:txDate.value,type,party:type==='pembelian'?(selectedSupplier?.name||''):txParty.value, supplierId:type==='pembelian'?supplierId:undefined,debtDeduction:type==='pembelian'?debtDeduction:undefined,balanceAmount:type==='pembelian'?balanceAmount:(isSalary?salaryTotal:amount),salaryBase:isSalary?amount:undefined,salaryCasbon:isSalary?salaryCasbon:undefined,operationCategory:type==='operasional'?(document.getElementById('operationType')?.value||'Uang jalan sopir'):'',weight,price,amount:isSalary?salaryTotal:amount,method:txMethod.value,paymentStatus,flow:dir,note:txNote.value,created:Date.now(),sync:'pending'};if(editingTxId){let i=a.findIndex(t=>t.id===editingTxId&&t.branch===user);if(i<0){alert('Transaksi tidak ditemukan.');return}a[i]={...a[i],...tx};}else{a.push(tx)}write(a);if(isSalary&&salaryCasbon>0&&!editingTxId){const empId=document.getElementById('salaryEmployee')?.value,emps=employeeStore(),ei=emps.findIndex(e=>e.id===empId&&e.branch===user);if(ei>=0){const before=+emps[ei].casbon||0;if(salaryCasbon>before){alert('Potong casbon melebihi sisa casbon karyawan. Transaksi gaji dibatalkan.');write(a.filter(x=>x.id!==tx.id));return}emps[ei].casbon=before-salaryCasbon;localStorage.setItem('jsa_employees',JSON.stringify(emps));const hist=employeeCasbonHistoryStore();hist.push({id:(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),employeeId:empId,branch:user,date:txDate.value,kind:'Potongan melalui gaji',amount:salaryCasbon,balance:emps[ei].casbon,note:'Potongan casbon dari pembayaran gaji'});localStorage.setItem('jsa_employee_casbon_history',JSON.stringify(hist));}}if(type==='pembelian'&&debtDeduction>0&&!editingTxId){const suppliers=supplierStore(),si=suppliers.findIndex(x=>x.id===supplierId&&x.branch===user);if(si>=0){suppliers[si].installment=(+suppliers[si].installment||0)+debtDeduction;suppliers[si].debtBalance=Math.max(0,(suppliers[si].debtBalance==null?Math.max(0,(+suppliers[si].addDebt||0)-(+suppliers[si].installment||0)):+suppliers[si].debtBalance)-debtDeduction);localStorage.setItem('jsa_suppliers',JSON.stringify(suppliers));a=read();a.push({id:(crypto.randomUUID&&crypto.randomUUID())||String(Date.now()),supplierId,branch:user,date:txDate.value,type:'cicilan_hutang_supplier',party:suppliers[si].name,weight:0,price:0,amount:debtDeduction,method:'Lainnya (non saldo)',paymentStatus:'lunas',flow:'none',note:'Potongan cicilan melalui pembelian TBS'+(txNote.value?' - '+txNote.value:''),created:Date.now(),sync:'pending'});write(a)}}resetForm();renderBranch();if(document.getElementById('supplierPanel')&&!document.getElementById('supplierPanel').classList.contains('hidden'))renderSuppliers();alert(editingTxId?'Transaksi berhasil diperbarui.':'Transaksi tersimpan di perangkat ini.');editingTxId=null;document.querySelector('#entryTab h2').textContent='Catat transaksi cabang';}
+function editTx(id){let t=read().find(x=>x.id===id&&x.branch===user);if(!t){alert('Transaksi tidak ditemukan.');return}editingTxId=id;txDate.value=t.date;txType.value=t.type;selectEntry(t.type.startsWith('gaji_')?'gaji_bongkar_muat':t.type);txParty.value=t.party||'';if(t.type.startsWith('gaji_')||t.type==='gaji'){const emp=employeeStore().find(e=>e.branch===user&&e.name===t.party);if(emp&&document.getElementById('salaryEmployee'))document.getElementById('salaryEmployee').value=emp.id;if(document.getElementById('salaryCasbon'))document.getElementById('salaryCasbon').value=(+t.salaryCasbon||0).toLocaleString('id-ID');txAmount.value=(+(t.salaryBase??t.amount)||0).toLocaleString('id-ID');updateSalaryTotal()}if(t.type==='pembelian'){const ps=document.getElementById('purchaseSupplier'),pd=document.getElementById('purchaseDebtDeduction');if(ps)ps.value=t.supplierId||'';if(pd)pd.value=(+t.debtDeduction||0).toLocaleString('id-ID');updatePurchaseDebtLimit()}txWeight.value=t.weight?(+t.weight).toLocaleString('id-ID'):'';txPrice.value=t.price?(+t.price).toLocaleString('id-ID'):'';txAmount.value=(+(t.salaryBase??t.amount)||0).toLocaleString('id-ID');if(t.type.startsWith('gaji_')&&document.getElementById('salaryPart')){document.getElementById('salaryPart').value=t.type;txType.value=t.type;refreshSalaryEmployees();const se=employeeStore().find(e=>e.branch===user&&e.name===t.party);if(se)document.getElementById('salaryEmployee').value=se.id;if(document.getElementById('salaryCasbon'))document.getElementById('salaryCasbon').value=(+t.salaryCasbon||0).toLocaleString('id-ID');updateSalaryTotal()}txMethod.value=t.method||'Kas';if((['pembelian','penjualan'].includes(t.type)||t.type.startsWith('gaji_')||t.type==='gaji')&&t.paymentStatus==='belum_bayar')txMethod.value='Belum bayar';txDirection.value=t.flow||'auto';updateFields();if(t.type==='operasional'&&document.getElementById('operationType'))document.getElementById('operationType').value=t.operationCategory||'Uang jalan sopir';txNote.value=t.note||'';manualAmount=true;document.querySelector('#entryTab h2').textContent='Edit transaksi cabang';showTab('entry',document.querySelector('.tabs .tab'));document.getElementById('entryMenu').classList.add('hidden');document.getElementById('supplierPanel').classList.add('hidden');document.getElementById('txFormPanel').classList.remove('hidden');document.getElementById('txFormTitle').textContent='Edit transaksi';}
+function deleteTx(id){let a=read(),t=a.find(x=>x.id===id&&x.branch===user);if(!t){alert('Transaksi tidak ditemukan.');return}if(!confirm('Hapus transaksi ini? Saldo kas/bank dan laporan cabang akan dihitung ulang sesuai arah transaksi.'))return;write(a.filter(x=>!(x.id===id&&x.branch===user)));if(String(t.id).startsWith('supplier-')){const supplierId=String(t.id).slice('supplier-'.length);localStorage.setItem('jsa_suppliers',JSON.stringify(supplierStore().filter(x=>!(x.id===supplierId&&x.branch===user))))}renderBranch();if(document.getElementById('supplierPanel')&&!document.getElementById('supplierPanel').classList.contains('hidden'))renderSuppliers();if(user==='owner')renderOwner();const reversal=t.method==='Kas'?'saldo kas':t.method==='Bank'?'saldo bank':'saldo tidak berubah';alert('Transaksi berhasil dihapus. '+(t.type==='hutang'?'Saldo '+reversal+' bertambah kembali.':t.type==='cicilan_hutang_supplier'?'Saldo '+reversal+' berkurang kembali.':'Saldo dihitung ulang.'));}
+function exportHistoryPDF(){
+ let category=document.getElementById('pdfCategory').value;
+ let name=(document.getElementById('pdfName').value||'').trim().toLowerCase();
+ let profession=document.getElementById('pdfProfession').value;
+ let noteFilter=document.getElementById('pdfNote').value;
+ let salaryTypes=['gaji','gaji_bongkar_muat','gaji_sopir','gaji_kasir','gaji_admin','gaji_mandor','gaji_manajer'];
+ let rows=read().filter(t=>t.branch===user);
+ if(category==='gaji') rows=rows.filter(t=>salaryTypes.includes(t.type));
+ else if(category!=='all') rows=rows.filter(t=>t.type===category);
+ if(name) rows=rows.filter(t=>(t.party||'').toLowerCase().includes(name));
+ if(profession!=='all') rows=rows.filter(t=>t.type===profession);
+ if(noteFilter!=='all') rows=rows.filter(t=>(t.note||'').trim()===noteFilter);
+ rows.sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);
+ if(!rows.length){alert('Tidak ada transaksi yang sesuai dengan filter laporan.');return}
+ let total=rows.reduce((sum,t)=>sum+(Number(t.amount)||0),0);
+ let title=category==='gaji'?'Laporan Gaji Karyawan':category==='all'?'Laporan Seluruh Transaksi':label(category);
+ if(noteFilter!=='all') title+=' - '+noteFilter;
+ let w=window.open('','_blank');
+ if(!w){alert('Popup diblokir. Izinkan popup untuk mencetak PDF.');return}
+ let body=rows.map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.date)}</td><td>${esc(label(t.type))}</td><td>${esc(t.party||'-')}</td><td style="text-align:right">${fmt(t.amount)}</td><td>${esc(t.method||'-')}</td><td>${esc(t.note||'-')}</td></tr>`).join('');
+ w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(title)} - ${esc(branchName(user))}</title><style>body{font:12px Arial,sans-serif;color:#17251e;margin:28px}h1{font-size:19px;margin:0 0 5px}p{margin:4px 0 18px;color:#526357}.meta{margin-bottom:14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cfd9d1;padding:8px;text-align:left}th{background:#edf4ef;font-size:10px;text-transform:uppercase}.total{font-weight:bold;text-align:right;margin-top:14px}@media print{button{display:none}}</style></head><body><h1>JSA GROUP — ${esc(title)}</h1><p>${esc(branchName(user))} • Dicetak ${new Date().toLocaleString('id-ID')}</p><div class="meta">Filter nama: ${name?esc(name):'Semua'} | Profesi: ${profession==='all'?'Semua':esc(label(profession))} | Keterangan: ${noteFilter==='all'?'Semua':esc(noteFilter)}</div><table><thead><tr><th>No.</th><th>Tanggal</th><th>Jenis transaksi</th><th>Nama / Pihak</th><th>Nominal</th><th>Metode</th><th>Keterangan</th></tr></thead><tbody>${body}</tbody></table><div class="total">Total nominal: ${fmt(total)}</div><script>window.onload=()=>window.print();<\/script></body></html>`);
+ w.document.close();
+}
+function branchName(id){return branches.find(b=>b.id===id)?.name||id}function label(t){return ({pembelian:'Pembelian TBS',penjualan:'Penjualan pabrik',kas_masuk:'Kas masuk',kas_keluar:'Kas keluar',operasional:'Biaya operasional',gaji:'Penggajian (data lama)',gaji_bongkar_muat:'Gaji bongkar muat',gaji_sopir:'Gaji sopir',gaji_kasir:'Gaji kasir',gaji_admin:'Gaji admin',gaji_mandor:'Gaji mandor',gaji_manajer:'Gaji manajer',hutang:'Hutang supplier (data lama)',cicilan_hutang_supplier:'Cicilan hutang supplier'})[t]||t}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportCSV(){let rows=read().filter(t=>user==='owner'||t.branch===user);let csv=[['Tanggal','Cabang','Jenis','Pihak','Tonase kg','Harga/kg','Nominal','Metode','Arus saldo','Catatan'],...rows.map(t=>[t.date,branchName(t.branch),label(t.type),t.party,t.weight,t.price,t.amount,t.method,t.flow,t.note])].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='JSA-GROUP-laporan.csv';a.click();URL.revokeObjectURL(a.href)}
+function dateKey(d){return String(d||'').slice(0,10)}
+function startOfWeek(d){let x=new Date(d+'T12:00:00');let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(0,0,0,0);return x}
+function trafficBuckets(period,anchorDate){
+ let d=new Date(anchorDate+'T12:00:00'),out=[];
+ if(period==='daily'){
+  for(let i=6;i>=0;i--){let x=new Date(d);x.setDate(x.getDate()-i);out.push({key:x.toISOString().slice(0,10),label:x.toLocaleDateString('id-ID',{day:'2-digit',month:'short'})})}
+ }else if(period==='weekly'){
+  let start=startOfWeek(anchorDate);
+  for(let i=7;i>=0;i--){let x=new Date(start);x.setDate(x.getDate()-i*7);let y=new Date(x);y.setDate(y.getDate()+6);out.push({key:x.toISOString().slice(0,10),end:y.toISOString().slice(0,10),label:x.toLocaleDateString('id-ID',{day:'2-digit',month:'short'})})}
+ }else if(period==='monthly'){
+  for(let i=11;i>=0;i--){let x=new Date(d.getFullYear(),d.getMonth()-i,1,12);out.push({key:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'),label:x.toLocaleDateString('id-ID',{month:'short',year:'2-digit'})})}
+ }else{
+  for(let i=4;i>=0;i--){let y=d.getFullYear()-i;out.push({key:String(y),label:String(y)})}
+ }
+ return out;
+}
+function renderTraffic(){
+ let date=document.getElementById('trafficDate')?.value;if(!date)return;
+ let branch=document.getElementById('trafficBranch').value,period=document.getElementById('trafficPeriod').value;
+ let buckets=trafficBuckets(period,date),data=read().filter(t=>(branch==='all'||t.branch===branch)&&['pembelian','penjualan'].includes(t.type));
+ let sums=buckets.map(b=>({label:b.label,buy:0,sell:0}));
+ data.forEach(t=>{
+  let dt=dateKey(t.date),idx=-1;
+  if(period==='daily')idx=buckets.findIndex(b=>b.key===dt);
+  else if(period==='weekly')idx=buckets.findIndex(b=>dt>=b.key&&dt<=b.end);
+  else if(period==='monthly')idx=buckets.findIndex(b=>dt.slice(0,7)===b.key);
+  else idx=buckets.findIndex(b=>dt.slice(0,4)===b.key);
+  if(idx>=0)sums[idx][t.type==='pembelian'?'buy':'sell']+=Number(t.amount)||0;
+ });
+ let buy=sums.reduce((a,b)=>a+b.buy,0),sell=sums.reduce((a,b)=>a+b.sell,0);
+ document.getElementById('trafficBuy').textContent=fmt(buy);document.getElementById('trafficSell').textContent=fmt(sell);
+ let canvas=document.getElementById('trafficChart'),ctx=canvas.getContext('2d'),width=Math.max(canvas.clientWidth,320),height=260,dpr=window.devicePixelRatio||1;
+ canvas.width=width*dpr;canvas.height=height*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,width,height);
+ let max=Math.max(1,...sums.flatMap(x=>[x.buy,x.sell])),left=58,right=12,top=18,bottom=48,plotW=width-left-right,plotH=height-top-bottom;
+ ctx.font='10px Arial';ctx.fillStyle='#718078';ctx.strokeStyle='#e4ece6';ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){let y=top+plotH*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(width-right,y);ctx.stroke();let v=max*(1-i/4);ctx.textAlign='right';ctx.fillText(v>=1000000?(v/1000000).toFixed(1)+' jt':v>=1000?Math.round(v/1000)+' rb':Math.round(v),left-7,y+3)}
+ let groupW=plotW/Math.max(1,sums.length),barW=Math.min(18,groupW*.28);
+ sums.forEach((v,i)=>{let cx=left+groupW*(i+.5);[[v.buy,'#238653',-barW-2],[v.sell,'#e0a43b',2]].forEach(([val,color,offset])=>{let h=plotH*val/max;ctx.fillStyle=color;ctx.fillRect(cx+offset,top+plotH-h,barW,h)});ctx.fillStyle='#718078';ctx.textAlign='center';ctx.fillText(v.label,cx,height-25)});
+ ctx.fillStyle='#238653';ctx.fillRect(left,height-12,9,9);ctx.fillStyle='#526357';ctx.textAlign='left';ctx.fillText('Pembelian',left+14,height-4);ctx.fillStyle='#e0a43b';ctx.fillRect(left+95,height-12,9,9);ctx.fillStyle='#526357';ctx.fillText('Penjualan',left+109,height-4);
+ document.getElementById('trafficBreakdown').innerHTML='<table><thead><tr><th>Periode</th><th>Pembelian</th><th>Penjualan</th></tr></thead><tbody>'+sums.map(x=>`<tr><td>${x.label}</td><td>${fmt(x.buy)}</td><td>${fmt(x.sell)}</td></tr>`).join('')+'</tbody></table>';
+}
+function net(){let el=document.getElementById('net');el.textContent=navigator.onLine?'Online • lokal':'Offline • lokal';el.className=navigator.onLine?'offline online':'offline'}window.addEventListener('online',net);window.addEventListener('offline',net);net();
+['trafficBranch','trafficPeriod','trafficDate'].forEach(id=>document.getElementById(id).addEventListener('change',renderTraffic));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
